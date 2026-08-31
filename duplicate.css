@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    font-family: "Inter", sans-serif;
+    overflow-x: hidden;
+}
+
+/* Background Wrapper */
+.container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: url('images/pexels-mohit-hambiria-92377455-32972955.jpg') no-repeat center;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    /* Uses viewport padding so container edges shrink dynamically */
+    padding: 6vh 5vw; 
+    overscroll-behavior: none;
+}
+
+/* Fluid Center Heading Wrapper */
+.main-title-wrap {
+    display: flex;
+    flex-direction: column; /* Stacks the slogan directly under the title */
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.main-title {
+    color: #000000; 
+    font-size: clamp(3.5rem, 12vw, 9rem); 
+    font-weight: 800;
+    letter-spacing: -2px;
+    text-align: center;
+    line-height: 0.9; /* Pulls the baseline closer to prevent natural font padding from creating space */
+}
+
+/* New clean rules for your slogan text box placement */
+.slogan-box {
+    margin-top: 20px; /* Directly controls exactly how tight it clings to your title text */
+    text-align: center;
+    width: 100%;
+}
+
+.slogan {
+    font-size: clamp(0.75rem, 1.2vw, 1.1rem); /* Scales smoothly along with everything else */
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    grid-template-areas: 
+      "desc1   desc2"
+      "btn1    btn2";
+    gap: 4vh 1vw; 
+    max-width: 1100px;
+    margin-bottom: 170px; 
+    color: #000000; 
+}
+
+/* Match elements to layout map positions */
+.info-grid .desc-1 { grid-area: desc1; }
+.info-grid .desc-2 { grid-area: desc2; }
+.info-grid .nav-btn:nth-of-type(1) { grid-area: btn1; }
+.info-grid .nav-btn:nth-of-type(2) { grid-area: btn2; }
+
+/* Fluid sizing rule for paragraphs */
+.info-grid p {
+    font-size: clamp(1.1rem, 2vw, 1.6rem); 
+    line-height: 1.4;
+    font-weight: 800;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.15); /* Adds contrast against backgrounds */
+}
+
+/* Fluid scaling rules for structural buttons */
+.snp-btn {
+    display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    color: #000000;
+    font-weight: 400;
+    font-size: clamp(1rem, 1.8vw, 1.4rem); 
+    border: 1.5px solid #000000;
+    padding: 1.5vh 0; 
+    width: 100%; 
+    max-width: 240px; 
+    border-radius: 2px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.contact-btn {
+  display: inline-block;
+    text-align: center;
+    text-decoration: none;
+    color: #000000;
+    font-weight: 400;
+    font-size: clamp(1rem, 1.8vw, 1.4rem); 
+    border: 2px solid #000000;
+    padding: 1.5vh 0; 
+    width: 100%; 
+    max-width: 140px; 
+    border-radius: 2px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.snp-btn:hover, .contact-btn:hover {
+    background-color: #000000;
+    color: #ffffff;
+}
+/* By default, hide the line break completely on desktop screens */
+.mobile-break {
+  display: none;
+}
+
+/* --- Responsive Breakpoint for the Slogan --- */
+@media (max-width: 768px) {
+  /* Activate the line break on mobile sizes */
+  .mobile-break {
+    display: block;
+    /* Optional: creates a small vertical gap between the split slogan lines */
+    content: "";
+    margin-top: 10px; 
+  }
+  
+  /* Optional: shrink those massive manual spaces a tiny bit so they fit on small displays */
+  .slogan {
+    letter-spacing: -1px; 
+    line-height: 1.6;
+  }
+  .container {
+    /* Dramatically boost the floor padding on mobile only */
+    padding-bottom: 35vh; 
+  }
+  .info-grid {
+    /* Or use a custom margin shift strictly for phone screens */
+    margin-bottom: 60px; 
+  }
+  .snp-btn{
+    /* Shrink the buttons slightly on mobile */
+    font-size: clamp(0.9rem, 2vw, 1.2rem); 
+    padding: 1.2vh 0;
+    width: 42vw;
+  }
+  .contact-btn{
+    font-size: clamp(0.9rem, 2vw, 1.2rem); 
+    padding: 1.2vh 0; 
+    width: 24vw;
+  }
+}
+
+
+
+/* --- 3. MODAL OVERLAY STYLES --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 999;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(40px);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  max-width: 450px;
+  width: 90%;
+  position: relative;
+  text-align: left;
+}
+
+.modal-overlay.active .modal-content { 
+  transform: translateY(0); 
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: #666;
+  transition: color 0.2s ease;
+}
+.close-btn:hover { color: #000; }
+
+.email-form h3 { margin-top: 0; font-size: 1.5rem; font-weight: 700; margin-bottom: 20px; }
+.email-form input, .email-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 15px;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+.email-form input:focus, .email-form textarea:focus { outline: none; border-color: #000; }
+
+.send-btn {
+  width: 100%;
+  background: #000000;
+  color: #ffffff;
+  border: none;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.send-btn:hover { opacity: 0.85; }
+
+.social-block {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+.social-block h4 { margin: 0 0 15px 0; font-size: 1.1rem; }
+.social-links { display: flex; gap: 15px; align-items: center; }
+
+.social-links .social-link {
+  opacity: 1;
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #555;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.social-links .social-link img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+.social-links .social-link:hover { color: #000; background: none; text-decoration: underline; }

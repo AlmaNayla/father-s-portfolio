@@ -1,0 +1,232 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+html, body {
+    height: 100%;
+    font-family: "Inter", sans-serif;
+    overflow-x: hidden;
+  }
+  /* Fullscreen background controller */
+  .container {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    /* Replace with your local boat image asset */
+    background: url('images/pexels-mohit-hambiria-92377455-32972955.jpg') no-repeat center;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 60px;
+    scroll-behavior: smooth;
+    overscroll-behavior: none;
+  }
+  /* Pushes text items safely on top of the background tint wrapper */
+  .main-title-wrap, .info-grid {
+    position: relative;
+    z-index: 2; 
+  }
+  /* Giant Center Headline */
+  .main-title-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1; /* Center vertically inside the container */
+  }
+  .main-title {
+    color: #000000;
+    font-size: clamp(3.5rem, 10vw, 8rem); /* Scales dynamically up to massive displays */
+    font-weight: 800;
+    letter-spacing: -1px;
+    text-align: center;
+    margin-top: -10px;
+  }
+  /* Bottom Row Grid Layout */
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two perfectly equal parallel columns */
+    gap: 40px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto; /* Centers the row grid container horizontally */
+    color: #000000;
+  }
+  .col p {
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    line-height: 1.4;
+    font-weight: 800;
+    margin-bottom: 100px;
+    max-width: 400px;
+  }
+  /* Modern Minimal Outline Buttons */
+  .btn-group {
+    margin-bottom: 150px;
+    display: flex;
+    gap: 15px;
+  }
+  .nav-btn {
+    display: inline-block;
+    text-decoration: none;
+    color: #000000;
+    font-weight: 500;
+    font-size: 1.4rem;
+    border: 2px solid #000000;
+    padding: 12px 35px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .nav-btn:hover {
+    background-color: #000000;
+    border-color: #000000;
+    color: #ffffff;
+  }
+  /* --- Mobile Responsive Ruleset --- */
+  @media (max-width: 768px) {
+    .container {
+      padding: 40px 20px;
+      /* Mobile adjustment: change center focus of the photo to avoid chopping the main boat body */
+      background-position: 65% center; 
+    }
+    .main-title {
+      margin-top: 40px;
+    }
+    /* Stack columns into a vertical column when screens wrap tightly */
+    .info-grid {
+      grid-template-columns: 1fr; 
+      gap: 30px;
+    }
+    .col p {
+      max-width: 100%; /* Allows paragraph blocks to spread full mobile screen bounds */
+    }
+  }
+/*
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-image: url('images/pexels-mohit-hambiria-92377455-32972955.jpg'); /* Dark fallback while image loads 
+      overflow-x: hidden;
+    }
+
+    .hero-container {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      /* Replace with your local boat image asset 
+      background-size: cover;
+      
+      /* Flexbox to help align the nested content grid cleanly 
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 60px;
+    }
+
+    /* Subtle dark overlay so text remains readable against bright sky backgrounds 
+    .hero-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.15); 
+      z-index: 1;
+    }
+
+    /* Pushes text items safely on top of the background tint wrapper 
+    .main-title-wrap, .info-grid {
+      position: relative;
+      z-index: 2; 
+    }
+
+    /* Giant Center Headline 
+    .main-title-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-grow: 1; /* Center vertically inside the container 
+    }
+
+    .main-title {
+      color: #ffffff;
+      font-size: clamp(3.5rem, 8vw, 8rem); /* Scales dynamically up to massive displays 
+      font-weight: 800;
+      letter-spacing: -1px;
+      text-align: center;
+    }
+
+    /* Bottom Row Grid Layout 
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto; /* Centers the row grid container horizontally 
+      color: #ffffff;
+    }
+
+    .col p {
+      font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+      line-height: 1.4;
+      font-weight: 600;
+      margin-bottom: 30px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3); /* Protects legibility over water ripples 
+      max-width: 400px;
+    }
+
+    /* Modern Minimal Outline Buttons 
+    .btn-group {
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-btn {
+      display: inline-block;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 500;
+      font-size: 1.1rem;
+      border: 2px solid #ffffff;
+      padding: 12px 35px;
+      border-radius: 4px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background-color: #ffffff;
+      color: #111111;
+    }
+
+
+    /* --- Mobile Responsive Ruleset --- 
+    @media (max-width: 768px) {
+      .hero-container {
+        padding: 40px 20px;
+        /* Mobile adjustment: change center focus of the photo to avoid chopping the main boat body 
+        background-position: 65% center; 
+      }
+
+      .main-title {
+        margin-top: 40px;
+      }
+
+      /* Stack columns into a vertical column when screens wrap tightly 
+      .info-grid {
+        grid-template-columns: 1fr; 
+        gap: 30px;
+      }
+
+      .col p {
+        max-width: 100%; /* Allows paragraph blocks to spread full mobile screen bounds 
+      }
+    }*/
